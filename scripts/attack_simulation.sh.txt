@@ -1,0 +1,16 @@
+#!/bin/bash
+# Scénarios d'attaque exécutés depuis VM 1 (192.168.10.2) vers VM 3 (192.168.20.2)
+
+TARGET="192.168.20.2"
+
+echo "=== 1. Scan de reconnaissance Nmap SYN ==="
+nmap -sS -A $TARGET
+
+echo "=== 2. Simulation Brute-Force SSH (4 connexions rapides) ==="
+for i in {1..5}; do
+    nc -zv -w 1 $TARGET 22
+done
+
+echo "=== 3. Test HTTP légitime vs Énumération /admin ==="
+curl -I --max-time 3 http://$TARGET/
+curl -I --max-time 3 http://$TARGET/admin

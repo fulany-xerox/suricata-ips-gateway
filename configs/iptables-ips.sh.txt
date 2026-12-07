@@ -1,0 +1,13 @@
+#!/bin/bash
+# Script d'activation du routage noyau et de l'interception IPS via NFQUEUE
+
+echo "[*] Activation du routage IPv4..."
+sudo sysctl -w net.ipv4.ip_forward=1
+
+echo "[*] Nettoyage des anciennes règles FORWARD..."
+sudo iptables -F FORWARD
+
+echo "[*] Redirection du trafic routé vers NFQUEUE 0..."
+sudo iptables -I FORWARD -j NFQUEUE --queue-num 0 --queue-bypass
+
+echo "[+] Passerelle prête. Lancez Suricata avec : sudo suricata -c /etc/suricata/suricata.yaml -q 0"

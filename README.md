@@ -1,5 +1,3 @@
-# suricata-ips-gateway
-ids/ips suricata nfqueue and evebox
 #  Passerelle de Sécurité Linux Inline IDS/IPS (Suricata 8.0 · NFQUEUE · EveBox)
 
 Conception, déploiement et validation d'une passerelle de sécurité réseau autonome sous Linux capable d'opérer en mode détection passive (**IDS**) puis en prévention active en ligne (**IPS**) avec supervision centralisée (**SIEM**).
